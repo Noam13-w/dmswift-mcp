@@ -1,6 +1,6 @@
-# dmswift MCP server: Instagram for AI agents (Facebook Pages coming soon)
+# dmswift MCP server: Instagram and Facebook Pages for AI agents
 
-[dmswift](https://dmswift.com) is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI agent run a business's Instagram professional account through Meta's official API: publish and schedule posts, reels, stories and carousels, run comment-to-DM campaigns, answer comments and direct messages, and read insights.
+[dmswift](https://dmswift.com) is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI agent run a business's Instagram professional account and Facebook Page through Meta's official APIs: publish and schedule posts, reels, stories and carousels, run comment-to-DM campaigns (Instagram DMs and Messenger), answer comments and direct messages, and read insights.
 
 It works with Claude, Claude Code, ChatGPT, Cursor, Gemini, Grok, Perplexity, VS Code, n8n and any other MCP client that can reach a remote server.
 
@@ -11,9 +11,9 @@ https://app.dmswift.com/mcp
 - **Transport:** Streamable HTTP (stateless, no SSE endpoint)
 - **Auth:** OAuth 2.1 with dynamic client registration and Client ID Metadata Documents, or an API key as a bearer token
 - **Tools:** 44, each with MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)
-- **Nothing to install or host.** There is no package to run and no Meta developer app to create. You sign in, connect your Instagram account, and paste the URL into your agent.
+- **Nothing to install or host.** There is no package to run and no Meta developer app to create. You sign in, connect your Instagram account or Facebook Page, and paste the URL into your agent.
 
-> **Platform status.** Instagram professional accounts (Business and Creator) are fully open. Facebook Pages are coming soon for new accounts, once Meta approves Page messaging for the app. dmswift does not support Facebook groups, and Meta's API does not cover personal Instagram accounts.
+> **Platform status.** Instagram professional accounts (Business and Creator) and Facebook Pages are both open to every account: Meta approved Page messaging and Page insights for the app in November 2026. dmswift does not support Facebook groups or personal Facebook profiles, and Meta's API does not cover personal Instagram accounts.
 
 This repository holds the public documentation, client configuration examples and prompts for the server. The server itself is a hosted service; its source is not in this repository.
 
