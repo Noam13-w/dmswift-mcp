@@ -1,5 +1,7 @@
 # dmswift MCP server: Instagram and Facebook Pages for AI agents
 
+[![dmswift MCP connector](https://glama.ai/mcp/connectors/io.github.Noam13-w/dmswift/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Noam13-w/dmswift)
+
 [dmswift](https://dmswift.com) is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI agent run a business's Instagram professional account and Facebook Page through Meta's official APIs: publish and schedule posts, reels, stories and carousels, run comment-to-DM campaigns (Instagram DMs and Messenger), answer comments and direct messages, and read insights.
 
 It works with Claude, Claude Code, ChatGPT, Cursor, Gemini, Grok, Perplexity, VS Code, n8n and any other MCP client that can reach a remote server.
@@ -10,7 +12,7 @@ https://app.dmswift.com/mcp
 
 - **Transport:** Streamable HTTP (stateless, no SSE endpoint)
 - **Auth:** OAuth 2.1 with dynamic client registration and Client ID Metadata Documents, or an API key as a bearer token
-- **Tools:** 44, each with MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)
+- **Tools:** see [the list below](#tools). A connection gets only the tools that its permissions allow, each with MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)
 - **Nothing to install or host.** There is no package to run and no Meta developer app to create. You sign in, connect your Instagram account or Facebook Page, and paste the URL into your agent.
 
 > **Platform status.** Instagram professional accounts (Business and Creator) and Facebook Pages are both open to every account: Meta approved Page messaging and Page insights for the app in November 2026. dmswift does not support Facebook groups or personal Facebook profiles, and Meta's API does not cover personal Instagram accounts.
@@ -54,7 +56,7 @@ This repository holds the public documentation, client configuration examples an
 
 | Client | How |
 |---|---|
-| **Claude** (web, desktop, mobile) | Customize, Connectors, Add custom connector. Name it dmswift, paste the URL, Connect, then sign in. [Guide](https://dmswift.com/mcp/claude) |
+| **Claude** (web, desktop, mobile) | dmswift is in Claude's connector directory: open [its page](https://claude.ai/directory/connectors/dmswift), Connect, then sign in. Or by hand: Customize, Connectors, Add custom connector, with the URL. [Guide](https://dmswift.com/mcp/claude) |
 | **Claude Code** | `claude mcp add --transport http --scope user dmswift https://app.dmswift.com/mcp`, then `/mcp` and Authenticate |
 | **ChatGPT** | chatgpt.com/plugins, +, Add custom MCP server, the URL, authentication OAuth, then install it. In a chat type `@` and pick it. Which plans may run write actions over a custom MCP server is set by OpenAI: see [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt-beta). [Guide](https://dmswift.com/mcp/chatgpt) |
 | **Cursor** | `~/.cursor/mcp.json`, see [examples/cursor-mcp.json](examples/cursor-mcp.json). [Guide](https://dmswift.com/mcp/cursor) |
@@ -65,7 +67,7 @@ This repository holds the public documentation, client configuration examples an
 | **n8n, Make, Zapier** | The MCP Client node, module or app with the URL and an API key as a Bearer token. [Guide](https://dmswift.com/mcp/n8n) |
 | **Any other MCP client** | Remote server, Streamable HTTP, the URL above. OAuth if the client supports it, otherwise an API key. See [examples/generic-api-key.json](examples/generic-api-key.json) |
 
-API keys are created in the dashboard on the AI agents page. A key is weaker than the account that made it: it holds only the scopes you grant, can be pinned to specific channels, has daily caps, and cannot reach billing, the team or key management.
+API keys are created in the dashboard on the AI agents page. A key is weaker than the account that made it: it holds only the scopes you grant, can be pinned to specific channels, can have daily caps, and cannot reach billing, the team or key management.
 
 ## Tools
 
@@ -95,7 +97,10 @@ Only the tools the connection's scopes allow are registered. Read tools are free
 |---|---|
 | `list_campaigns`, `get_campaign` | Campaigns with hit counts |
 | `create_campaign`, `update_campaign`, `delete_campaign`, `set_campaign_active` | Keyword rules with a public reply and a private message, per-person limits, caps, quiet hours and delays |
-| `test_campaign_match` | Dry-run a sample comment against the campaigns before anything is live |
+| `test_campaign_match` | Check which active campaign a sample comment would trigger, without sending anything |
+| `preview_rewind`, `run_rewind`, `get_rewind_run` | Rewind: send a campaign's private message to people who commented its keyword in the last 6 days and were never answered. The preview only looks |
+| `list_giveaway_draws`, `draw_giveaway_winners` | Use a comment campaign as a giveaway: see who entered and draw winners at random. Nobody is messaged |
+| `get_ab_tests` | A/B test results of a campaign's message variants, read only |
 
 ### Comments
 
@@ -117,6 +122,8 @@ Only the tools the connection's scopes allow are registered. Read tools are free
 | Tool | What it does |
 |---|---|
 | `get_stats`, `get_activity_log`, `get_analytics` | Campaign totals, what the automation did and whether it worked, the funnel and best times to post |
+| `explain_delivery` | Why one person did or did not get the private message |
+| `list_ads_seen` | The Meta ads that people commented on or messaged from. No spend or reach numbers |
 | `get_unanswered_questions` | Comments that matched no campaign, ranked by how often they were asked |
 | `get_insights`, `get_post_insights` | Meta's reach, views, followers and engagement |
 
@@ -140,9 +147,9 @@ An agent that can publish needs limits that do not depend on the agent behaving 
 
 - **Scopes.** Drafting (`posts:write`) and publishing (`posts:publish`) are separate. Read only, Read + draft and Full are one-click presets on the consent screen.
 - **Approval mode.** Tick "Ask me before anything is published" and every publish waits for a person in the dashboard. The tool returns `pending_approval`, which is a success, not an error to retry.
-- **Daily caps per connection.** By default 15 publishes, 30 comment replies and 100 private messages a day. A spent cap returns `daily_cap` with `resets_at`.
+- **Daily caps per connection.** Optional, and none by default: set how many publishes, comments and private messages a day a connection may make. The plan's monthly agent actions always apply. A spent cap returns `daily_cap` with `resets_at`.
 - **Channel pinning.** A connection can be limited to one account.
-- **Idempotency.** `create_post`, `reply_to_comment` and `reply_to_conversation` accept an `idempotency_key`, so a retried call never double-posts.
+- **Idempotency.** `create_post`, `reply_to_comment`, `reply_to_conversation` and `run_rewind` accept an `idempotency_key`, and `draw_giveaway_winners` requires one, so a retried call does not act twice.
 - **Errors that say what to do.** A failed call carries `next_step`, one sentence the model can act on.
 - **Audit and disconnect.** Everything an agent did is in the activity log, and Disconnect on the AI agents page ends a connection at once.
 
@@ -182,7 +189,7 @@ and is still waiting? Suggest a reply for each and send nothing until I say so.
 
 ## Pricing
 
-MCP and API access are included in every plan, from Starter at $19 a month. The 7-day free trial includes Pro features with trial limits, and needs no card. Current plans and limits: [dmswift.com/pricing](https://dmswift.com/pricing).
+MCP and API access are included in every plan, starting at $19 a month. The 7-day free trial includes Pro features with trial limits, and needs no card. Current plans and limits: [dmswift.com/pricing](https://dmswift.com/pricing).
 
 ## FAQ
 
