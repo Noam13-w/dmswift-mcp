@@ -1,0 +1,19 @@
+{
+  "name": "dmswift",
+  "displayName": "dmswift",
+  "version": "1.0.0",
+  "description": "Run your Instagram professional account and Facebook Page from Claude: posts, comment-to-DM campaigns, comments, inbox and insights, through Meta's official API.",
+  "author": {
+    "name": "DMswift",
+    "url": "https://dmswift.com"
+  },
+  "homepage": "https://dmswift.com/mcp/claude",
+  "repository": "https://github.com/Noam13-w/dmswift-mcp",
+  "license": "MIT",
+  "keywords": ["instagram", "facebook-pages", "comment-to-dm", "social-media", "inbox"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://dmswift.com/mcp/claude",
+  "supportUrl": "https://dmswift.com/support",
+  "privacyPolicyUrl": "https://dmswift.com/privacy",
+  "termsOfServiceUrl": "https://dmswift.com/terms"
+}
