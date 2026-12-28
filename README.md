@@ -1,7 +1,5 @@
 # dmswift MCP server: Instagram and Facebook Pages for AI agents
 
-[![dmswift MCP connector](https://glama.ai/mcp/connectors/io.github.Noam13-w/dmswift/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Noam13-w/dmswift)
-
 [dmswift](https://dmswift.com) is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI agent run a business's Instagram professional account and Facebook Page through Meta's official APIs: publish and schedule posts, reels, stories and carousels, run comment-to-DM campaigns (Instagram DMs and Messenger), answer comments and direct messages, and read insights.
 
 It works with Claude, Claude Code, ChatGPT, Cursor, Gemini, Grok, Perplexity, VS Code, n8n and any other MCP client that can reach a remote server.
