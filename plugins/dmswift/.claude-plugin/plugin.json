@@ -1,7 +1,7 @@
 {
   "name": "dmswift",
   "displayName": "dmswift",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Social media manager for Instagram and Facebook Pages: reply to comments and DMs, run comment-to-DM campaigns, publish and schedule posts, Instagram carousels, reels and stories, and see insights. Claude finds the Instagram comments, Instagram DMs and Facebook comments that still wait, suggests replies and sends the ones you approve, through Meta's official API.",
   "author": {
     "name": "DMswift",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/Noam13-w/dmswift-mcp",
   "license": "MIT",
   "keywords": ["instagram", "facebook-pages", "comment-to-dm", "social-media", "inbox"],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./icon.png",
   "documentationUrl": "https://dmswift.com/mcp/claude",
   "supportUrl": "https://dmswift.com/support",
   "privacyPolicyUrl": "https://dmswift.com/privacy",
